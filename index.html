@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gondogol Bangla</title>
+<meta name="description" content="A chaotic start to learning Bangla. Flip flashcards to learn the Bangla alphabet and how each letter sounds.">
+<meta property="og:title" content="Gondogol Bangla">
+<meta property="og:description" content="A chaotic start to learning Bangla. Flip flashcards to learn the Bangla alphabet.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' rx='4' fill='%232D9B2B'/%3E%3Ccircle cx='45' cy='30' r='18' fill='%23D40000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* flag + rickshaw palette: never changes between modes */
+  --c-green: #2D9B2B;
+  --c-gold: #FFD700;
+  --c-orange: #FFA500;
+  --c-red2: #E12C2C;
+  --c-red: #D40000;
+
+  --i1: #D40000; --i1i: #ffffff;
+  --i2: #2D9B2B; --i2i: #0d0d0d;
+  --i3: #FFA500; --i3i: #111111;
+  --i4: #FFD700; --i4i: #111111;
+
+  /* themed tokens (light) */
+  --bg: #FFF6CC;
+  --bg-dot: rgba(255, 165, 0, 0.24);
+  --ink: #111111;
+  --ink-2: #4a4036;
+  --line: rgba(17, 17, 17, 0.25);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #FFFDF2;
+  --hover: #FFD700;
+  --focus: #D40000;
+  --btn: #D40000;
+  --btn-ink: #ffffff;
+  --chip-on: #2D9B2B;
+  --chip-on-ink: #0d0d0d;
+  --fill: #2D9B2B;
+  --track: rgba(17, 17, 17, 0.15);
+
+  --front-bg: #FFFDF2;
+  --front-ink: #111111;
+  --front-edge: #D40000;
+  --front-stitch: #FFA500;
+  --back-bg: #2D9B2B;
+  --back-edge: #FFD700;
+  --back-ink: #0d0d0d;
+  --disc: #D40000;
+  --disc-ink: #ffffff;
+  --shadow: rgba(60, 30, 0, 0.4);
+
+  --display: "Londrina Solid", "Impact", "Arial Narrow Bold", sans-serif;
+  --font: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Bangla Sangam MN", "Helvetica Neue", Arial, sans-serif;
+  --bn: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Bangla Sangam MN", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0b; --bg-dot: rgba(255, 255, 255, 0.08);
+    --ink: #ffffff; --ink-2: #bdbdbd; --line: rgba(255, 255, 255, 0.28);
+    --surface: rgba(255, 255, 255, 0.07); --surface-solid: #1a1a1a; --hover: #333333;
+    --focus: #ffffff; --btn: #ffffff; --btn-ink: #000000; --chip-on: #ffffff; --chip-on-ink: #000000;
+    --fill: #ffffff; --track: rgba(255, 255, 255, 0.2);
+    --front-bg: #f5f5f5; --front-ink: #000000; --front-edge: #ffffff; --front-stitch: #777777;
+    --back-bg: #262626; --back-edge: #ffffff; --back-ink: #ffffff; --disc: #ffffff; --disc-ink: #000000;
+    --shadow: rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0b; --bg-dot: rgba(255, 255, 255, 0.08);
+  --ink: #ffffff; --ink-2: #bdbdbd; --line: rgba(255, 255, 255, 0.28);
+  --surface: rgba(255, 255, 255, 0.07); --surface-solid: #1a1a1a; --hover: #333333;
+  --focus: #ffffff; --btn: #ffffff; --btn-ink: #000000; --chip-on: #ffffff; --chip-on-ink: #000000;
+  --fill: #ffffff; --track: rgba(255, 255, 255, 0.2);
+  --front-bg: #f5f5f5; --front-ink: #000000; --front-edge: #ffffff; --front-stitch: #777777;
+  --back-bg: #262626; --back-edge: #ffffff; --back-ink: #ffffff; --disc: #ffffff; --disc-ink: #000000;
+  --shadow: rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  font-family: var(--font); font-size: 1.1rem; line-height: 1.45; font-weight: 500;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--bg-dot) 1.6px, transparent 2.3px);
+  background-size: 20px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.wrap {
+  width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+  padding: 18px clamp(16px, 4vw, 64px) 40px;
+}
+#app { flex: 1; display: flex; flex-direction: column; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.title-btn { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; }
+.t1 { font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: .86; letter-spacing: .01em; }
+.t2 { font-weight: 600; font-size: clamp(.8rem, 1.6vw, 1.05rem); letter-spacing: .42em; padding-left: .42em; line-height: 1.3; margin-top: 4px; }
+.bubble {
+  position: relative; margin-left: 20px; padding: 7px 9px 5px; background: var(--surface-solid);
+  border: 3px solid var(--ink); border-radius: 10px; flex: none; display: block;
+}
+.bubble::before {
+  content: ""; position: absolute; left: -10px; top: 50%; width: 15px; height: 15px; background: var(--surface-solid);
+  border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: translateY(-50%) rotate(45deg);
+}
+.bubble svg { display: block; width: clamp(54px, 8vw, 84px); aspect-ratio: 5 / 3; position: relative; }
+.icon-btn {
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 4px; flex: none;
+  width: 42px; height: 42px; display: grid; place-items: center; font-size: 1.1rem;
+}
+.icon-btn:hover { background: var(--hover); }
+
+.bunting { display: block; width: 100%; height: 14px; margin: 16px 0 20px; flex: none; }
+
+/* home */
+.home { display: grid; gap: 28px; align-items: start; }
+.hero .shikho { font-family: var(--bn); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 6px; color: var(--btn); }
+.hero h1 { font-weight: 700; font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1; margin: 0 0 14px; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--ink-2); font-size: clamp(1.15rem, 1.8vw, 1.5rem); max-width: 30ch; }
+
+.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.game {
+  display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 16px;
+  width: 100%; text-align: left; border: 0; background: none; padding: 10px 14px 10px 10px; border-radius: 6px;
+}
+.sun {
+  position: relative; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--bn); font-weight: 800; font-size: 2.4rem; line-height: 1;
+}
+.sun::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2.5px dashed currentColor; opacity: .55; }
+.s1 { background: var(--i1); color: var(--i1i); }
+.s2 { background: var(--i2); color: var(--i2i); }
+.s3 { background: var(--i3); color: var(--i3i); }
+.s4 { background: var(--i4); color: var(--i4i); }
+.game .t { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.game .d { display: block; margin-top: 3px; color: var(--ink-2); font-size: 1.05rem; line-height: 1.3; }
+.game .tag { display: inline-block; margin-top: 4px; font-size: .95rem; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--ink); line-height: 1.2; }
+.go {
+  width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 4px;
+  font-size: 1.7rem; font-weight: 700; line-height: 1; padding-bottom: 4px;
+}
+.a1 { background: var(--i1); color: var(--i1i); }
+.a2 { background: var(--i2); color: var(--i2i); }
+.a3 { background: var(--i3); color: var(--i3i); }
+.a4 { background: var(--i4); color: var(--i4i); }
+button.game { background: var(--surface); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+button.game:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+button.game:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.game.soon { opacity: .72; }
+
+@media (min-width: 960px) {
+  .home { grid-template-columns: minmax(340px, 5fr) 7fr; gap: clamp(40px, 6vw, 96px); padding-top: 10px; }
+  .hero { position: sticky; top: 24px; }
+}
+
+/* play */
+.play { display: grid; gap: 14px; grid-template-areas: "top" "stage" "bottom"; }
+.p-top { grid-area: top; }
+.stage { grid-area: stage; min-width: 0; }
+.p-bottom { grid-area: bottom; }
+@media (min-width: 900px) {
+  .play {
+    grid-template-columns: minmax(250px, 330px) 1fr; grid-template-rows: auto 1fr;
+    grid-template-areas: "top stage" "bottom stage"; column-gap: clamp(28px, 4vw, 72px); align-items: start;
+  }
+}
+.back { background: none; border: 0; padding: 4px 0; color: var(--ink-2); font-weight: 600; font-size: 1.1rem; }
+.back:hover { color: var(--ink); }
+.decks { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.deck {
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 4px;
+  padding: 2px 16px; font-weight: 700; font-size: 1.05rem; line-height: 1.6;
+}
+.deck:hover { background: var(--hover); }
+.deck[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); }
+
+.progress { margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); font-weight: 600; font-size: 1rem; }
+.progress .track { height: 14px; background: var(--track); overflow: hidden; display: block; border: 2px solid var(--ink); }
+.progress .fill { display: block; height: 100%; background: var(--fill); transition: width .5s ease; }
+
+.scene { perspective: 1800px; }
+.card {
+  position: relative; display: block; width: 100%; height: clamp(340px, 62vh, 720px);
+  border: 0; padding: 0; background: none; text-align: center;
+  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4, 1.25, .5, 1);
+}
+@media (min-width: 900px) { .card { height: clamp(380px, calc(100vh - 300px), 860px); } }
+.card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 6px; padding: 24px; overflow: hidden;
+  box-shadow: 9px 11px 0 -2px var(--shadow);
+}
+.front { background: var(--front-bg); color: var(--front-ink); border: 7px solid var(--front-edge); }
+.front::before {
+  content: ""; position: absolute; inset: 9px; border-radius: 2px; border: 3px dashed var(--front-stitch); pointer-events: none;
+}
+.back-face { background: var(--back-bg); color: var(--back-ink); border: 7px solid var(--back-edge); transform: rotateY(180deg); --disc-size: clamp(170px, min(58vw, 36vh), 330px); }
+.face > * { position: relative; z-index: 1; }
+.corner { position: absolute !important; width: clamp(38px, 5vw, 60px); aspect-ratio: 1; }
+.corner.tl { top: 16px; left: 16px; }
+.corner.tr { top: 16px; right: 16px; }
+.corner.bl { bottom: 16px; left: 16px; }
+.corner.br { bottom: 16px; right: 16px; }
+.letter {
+  font-family: var(--bn); font-weight: 800; line-height: 1.35; font-size: clamp(6.5rem, min(38vw, 30vh), 17rem);
+  text-shadow: 5px 5px 0 var(--front-stitch);
+}
+.hint { position: absolute !important; bottom: 22px; font-weight: 600; font-size: 1rem; color: var(--ink-2); }
+.back-face .hint { color: var(--back-ink); opacity: .85; }
+.disc {
+  width: var(--disc-size); height: var(--disc-size); border-radius: 50%; background: var(--disc); color: var(--disc-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .25);
+}
+.disc .small-letter { font-family: var(--bn); font-weight: 600; font-size: calc(var(--disc-size) * .13); line-height: 1; opacity: .9; }
+.disc .roman { font-weight: 700; font-size: calc(var(--disc-size) * .27); line-height: 1.05; }
+.sound { font-size: clamp(1.1rem, 1.6vw, 1.5rem); max-width: 28ch; line-height: 1.3; margin: 0; font-weight: 600; }
+
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.nav {
+  width: 52px; height: 52px; border-radius: 4px; background: var(--surface); border: 2px solid var(--ink);
+  font-size: 1.7rem; font-weight: 700; display: grid; place-items: center; line-height: 1; padding-bottom: 4px;
+}
+.nav:hover:not(:disabled) { background: var(--hover); }
+.nav:disabled { opacity: .35; cursor: default; }
+.verdict { display: flex; gap: 12px; flex: 1; justify-content: center; }
+.btn {
+  border: 2px solid var(--ink); background: var(--surface); border-radius: 4px; box-shadow: 0 4px 0 var(--ink);
+  padding: 7px 24px; font-size: 1.15rem; font-weight: 700; line-height: 1.4; transition: transform .1s, box-shadow .1s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.btn.solid { background: var(--btn); color: var(--btn-ink); }
+.count { text-align: center; color: var(--ink-2); font-weight: 600; font-size: 1rem; margin: 14px 0 0; }
+
+.tools { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: var(--ink-2); font-size: 1rem; font-weight: 600; flex-wrap: wrap; gap: 8px; }
+.link { background: none; border: 0; padding: 2px 0; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.link:hover, .link[aria-pressed="true"] { color: var(--ink); }
+.dot { margin: 0 8px; opacity: .6; }
+.keys { color: var(--ink-2); opacity: .85; font-size: .95rem; margin: 14px 0 0; max-width: 32ch; }
+
+.done { text-align: center; padding: 40px 12px; margin: auto; }
+.done svg { width: 170px; aspect-ratio: 5 / 3; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+.done .big { font-family: var(--bn); font-weight: 800; font-size: 3.2rem; line-height: 1.2; margin: 10px 0 0; }
+.done .sub { font-weight: 700; font-size: 1.3rem; margin: 0; }
+.done p.msg { color: var(--ink-2); margin: 4px 0 22px; font-size: 1.15rem; font-weight: 600; }
+
+.foot {
+  margin-top: 40px; padding-top: 18px; border-top: 3px dashed var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.foot .copy { margin: 0; font-weight: 600; color: var(--ink-2); font-size: 1rem; }
+.socials { display: flex; gap: 10px; }
+.social {
+  width: 42px; height: 42px; display: grid; place-items: center; color: var(--ink);
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 0 3px 0 var(--ink);
+  transition: transform .1s, box-shadow .1s, background .1s;
+}
+.social svg { width: 22px; height: 22px; display: block; }
+.social:hover { background: var(--hover); transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.social:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+
+@media (max-width: 480px) {
+  .game { grid-template-columns: 62px 1fr auto; gap: 10px; padding: 8px 10px 8px 8px; }
+  .sun { width: 62px; height: 62px; font-size: 1.8rem; }
+  .sun::after { inset: 5px; }
+  .game .t { font-size: 1.35rem; }
+  .go { width: 34px; height: 34px; font-size: 1.4rem; }
+  .btn { padding: 6px 14px; }
+  .bubble { margin-left: 14px; padding: 5px 7px 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .progress .fill, .btn, button.game { transition-duration: .01ms; }
+}
+</style>
+</head>
+<body>
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="bunting-pat" width="64" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0H16L8 14Z" style="fill:var(--c-red)"/>
+      <path d="M16 0H32L24 14Z" style="fill:var(--c-orange)"/>
+      <path d="M32 0H48L40 14Z" style="fill:var(--c-gold)"/>
+      <path d="M48 0H64L56 14Z" style="fill:var(--c-green)"/>
+    </pattern>
+    <symbol id="flag" viewBox="0 0 100 60">
+      <rect width="100" height="60" rx="2" style="fill:var(--c-green)"/>
+      <circle cx="45" cy="30" r="18" style="fill:var(--c-red)"/>
+    </symbol>
+    <symbol id="rosette" viewBox="0 0 40 40">
+      <g style="fill:var(--front-edge)">
+        <circle cx="20" cy="7" r="4.5"/><circle cx="20" cy="33" r="4.5"/><circle cx="7" cy="20" r="4.5"/><circle cx="33" cy="20" r="4.5"/>
+      </g>
+      <g style="fill:var(--front-stitch)">
+        <circle cx="11" cy="11" r="3.6"/><circle cx="29" cy="11" r="3.6"/><circle cx="11" cy="29" r="3.6"/><circle cx="29" cy="29" r="3.6"/>
+      </g>
+      <circle cx="20" cy="20" r="5" style="fill:var(--front-bg);stroke:var(--front-edge);stroke-width:2"/>
+      <circle cx="20" cy="20" r="1.8" style="fill:var(--front-edge)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <button class="title-btn" id="home-btn" aria-label="Gondogol Bangla home">
+        <span class="t1">GONDOGOL</span>
+        <span class="t2">BANGLA</span>
+      </button>
+      <span class="bubble" aria-hidden="true"><svg><use href="#flag"/></svg></span>
+    </div>
+    <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark"></button>
+  </header>
+  <svg class="bunting" aria-hidden="true"><rect width="100%" height="14" fill="url(#bunting-pat)"/></svg>
+  <main id="app"></main>
+  <footer class="foot">
+    <nav class="socials" aria-label="Social links">
+      <a class="social" href="https://www.linkedin.com/in/shaithea/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a class="social" href="https://github.com/shaithea05/GondogolBangla" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a class="social" href="https://www.instagram.com/shaithea.a/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+    <p class="copy">© 2026 Shaithea Alam</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- data ---------- */
+  var VOWELS = [
+    { l: "অ", r: "o",  h: "Like the o in “hot”, short and round." },
+    { l: "আ", r: "a",  h: "Like the a in “father”." },
+    { l: "ই", r: "i",  h: "Like the i in “bit”." },
+    { l: "ঈ", r: "ee", h: "Like the ee in “feet”. Sounds the same as ই." },
+    { l: "উ", r: "u",  h: "Like the u in “put”." },
+    { l: "ঊ", r: "oo", h: "Like the oo in “moon”. Sounds the same as উ." },
+    { l: "ঋ", r: "ri", h: "Like the ri in “rip”." },
+    { l: "এ", r: "e",  h: "Like the a in “cat”, or the e in “bed” in some words." },
+    { l: "ঐ", r: "oi", h: "Like the oy in “boy”." },
+    { l: "ও", r: "o",  h: "Like the o in “go”." },
+    { l: "ঔ", r: "ou", h: "Like the ow in “owl”, gliding to a soft u." }
+  ];
+  var CONSONANTS = [
+    { l: "ক", r: "ko",   h: "Like k in “skip”: no puff of air." },
+    { l: "খ", r: "kho",  h: "Like k in “kite”: with a puff of air." },
+    { l: "গ", r: "go",   h: "Like g in “go”." },
+    { l: "ঘ", r: "gho",  h: "A breathy g, like g in “go” with a puff of air." },
+    { l: "ঙ", r: "ngo",  h: "Like ng in “song”." },
+    { l: "চ", r: "cho",  h: "Like ch in “chair”, but softer." },
+    { l: "ছ", r: "chho", h: "Like ch in “chair”, with a puff of air." },
+    { l: "জ", r: "jo",   h: "Like j in “joy”." },
+    { l: "ঝ", r: "jho",  h: "A breathy j, like j in “joy” with a puff of air." },
+    { l: "ঞ", r: "nyo",  h: "Like ny in “canyon”." },
+    { l: "ট", r: "to",   h: "Like t in “stop”, tongue curled back." },
+    { l: "ঠ", r: "tho",  h: "Like ট with a puff of air, tongue curled back." },
+    { l: "ড", r: "do",   h: "Like d in “dog”, tongue curled back." },
+    { l: "ঢ", r: "dho",  h: "Like ড with a puff of air." },
+    { l: "ণ", r: "no",   h: "Like n in “no”. Sounds the same as ন." },
+    { l: "ত", r: "to",   h: "A soft t, tongue touching the teeth." },
+    { l: "থ", r: "tho",  h: "Like ত with a puff of air." },
+    { l: "দ", r: "do",   h: "A soft d, tongue touching the teeth." },
+    { l: "ধ", r: "dho",  h: "Like দ with a puff of air." },
+    { l: "ন", r: "no",   h: "Like n in “no”." },
+    { l: "প", r: "po",   h: "Like p in “spin”: no puff of air." },
+    { l: "ফ", r: "pho",  h: "Like p in “pot” with a puff of air, close to f." },
+    { l: "ব", r: "bo",   h: "Like b in “boy”." },
+    { l: "ভ", r: "bho",  h: "A breathy b, like b in “boy” with a puff of air." },
+    { l: "ম", r: "mo",   h: "Like m in “moon”." },
+    { l: "য", r: "jo",   h: "Like j in “joy”. Sounds the same as জ." },
+    { l: "র", r: "ro",   h: "A light rolled r, tongue tapping once." },
+    { l: "ল", r: "lo",   h: "Like l in “lamp”." },
+    { l: "শ", r: "sho",  h: "Like sh in “shoe”." },
+    { l: "ষ", r: "sho",  h: "Like sh in “shoe”. Sounds the same as শ." },
+    { l: "স", r: "sho",  h: "Usually sh as in “shoe”, sometimes s as in “sun”." },
+    { l: "হ", r: "ho",   h: "Like h in “hot”." }
+  ];
+  var EXTRAS = [
+    { l: "ড়", r: "ro",  h: "A quick flap of the tongue, between d and r." },
+    { l: "ঢ়", r: "rho", h: "A breathy ড়." },
+    { l: "য়", r: "yo",  h: "Like y in “yes”." },
+    { l: "ৎ",  r: "t",   h: "A short, clipped t at the end of a word." },
+    { l: "ং",  r: "ng",  h: "A nasal ng, like in “sing”." },
+    { l: "ঃ",  r: "h",   h: "A light breath after the vowel, like a soft h." },
+    { l: "ঁ",  r: "nasal", h: "Chandrabindu: sends the vowel through the nose." }
+  ];
+  var DECKS = {
+    vowels:     { name: "Vowels",     cards: VOWELS },
+    consonants: { name: "Consonants", cards: CONSONANTS },
+    extras:     { name: "Extras",     cards: EXTRAS },
+    all:        { name: "All",        cards: VOWELS.concat(CONSONANTS, EXTRAS) }
+  };
+  var DECK_ORDER = ["vowels", "consonants", "extras", "all"];
+
+  /* ---------- state ---------- */
+  var KEY = "lipi-known-v1";
+  var known = {};
+  try { known = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { known = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(known)); } catch (e) {} }
+
+  var S = { screen: "home", deck: "vowels", queue: [], i: 0, flipped: false, shuffle: false, hideKnown: false };
+  var app = document.getElementById("app");
+
+  /* ---------- theme ---------- */
+  var themeBtn = document.getElementById("theme-btn");
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function paintThemeBtn() { themeBtn.textContent = isDark() ? "☀" : "☾"; }
+  themeBtn.addEventListener("click", function () {
+    document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
+    paintThemeBtn();
+  });
+  paintThemeBtn();
+
+  /* ---------- helpers ---------- */
+  function shuffleArr(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function knownCount(k) { return DECKS[k].cards.filter(function (c) { return known[c.l]; }).length; }
+  function buildQueue() {
+    var cards = DECKS[S.deck].cards;
+    if (S.hideKnown) cards = cards.filter(function (c) { return !known[c.l]; });
+    S.queue = S.shuffle ? shuffleArr(cards) : cards.slice();
+    S.i = 0; S.flipped = false;
+  }
+  function sun(letter, n) {
+    return '<span class="sun s' + n + '" lang="bn" aria-hidden="true">' + letter + '</span>';
+  }
+  function arrow(n) { return '<span class="go a' + n + '" aria-hidden="true">›</span>'; }
+  function corners() {
+    return ["tl", "tr", "bl", "br"].map(function (p) {
+      return '<svg class="corner ' + p + '" aria-hidden="true"><use href="#rosette"/></svg>';
+    }).join("");
+  }
+
+  /* ---------- views ---------- */
+  function renderHome() {
+    var learned = knownCount("all"), total = DECKS.all.cards.length;
+    app.innerHTML =
+      '<div class="home">' +
+      '<section class="hero">' +
+        '<p class="shikho" lang="bn">শিখো বাংলা</p>' +
+        '<h1>A chaotic start to learning Bangla</h1>' +
+        '<p>Each game below gets you one step closer to actually reading Bangla.</p>' +
+      '</section>' +
+      '<ul class="games">' +
+        '<li><button class="game" id="play-flash">' + sun("ক", 1) +
+          '<span><span class="t">Flashcards</span><span class="d">Flip each letter to see its sound. ' + learned + ' of ' + total + ' learned.</span></span>' +
+          arrow(1) + '</button></li>' +
+        '<li><div class="game soon">' + sun("খ", 2) +
+          '<span><span class="t">Match pairs</span><span class="d">Connect each letter to its sound.</span><span class="tag">Coming soon</span></span>' + arrow(2) + '</div></li>' +
+        '<li><div class="game soon">' + sun("গ", 3) +
+          '<span><span class="t">Quick quiz</span><span class="d">Pick the right letter before time runs out.</span><span class="tag">Coming soon</span></span>' + arrow(3) + '</div></li>' +
+        '<li><div class="game soon">' + sun("ঘ", 4) +
+          '<span><span class="t">Trace the stroke</span><span class="d">Write each letter in the right order.</span><span class="tag">Coming soon</span></span>' + arrow(4) + '</div></li>' +
+      '</ul></div>';
+    document.getElementById("play-flash").addEventListener("click", function () {
+      S.screen = "flash"; buildQueue(); render();
+    });
+  }
+
+  function renderFlash() {
+    var deck = DECKS[S.deck];
+    var total = deck.cards.length, learned = knownCount(S.deck);
+    var pct = total ? Math.round(learned / total * 100) : 0;
+
+    var decksHtml = DECK_ORDER.map(function (k) {
+      return '<button class="deck" data-deck="' + k + '" aria-pressed="' + (k === S.deck) + '">' + DECKS[k].name + '</button>';
+    }).join("");
+
+    var top =
+      '<div class="p-top">' +
+      '<button class="back" id="back">‹ All games</button>' +
+      '<div class="decks" role="group" aria-label="Choose a deck">' + decksHtml + '</div>' +
+      '<div class="progress"><span>' + learned + ' of ' + total + ' learned</span>' +
+      '<span class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span class="fill" style="width:' + pct + '%"></span></span></div>' +
+      '</div>';
+
+    var stage;
+    if (!S.queue.length || S.i >= S.queue.length) {
+      var allKnown = learned === total;
+      stage =
+        '<div class="done">' +
+          '<svg aria-hidden="true"><use href="#flag"/></svg>' +
+          '<p class="big" lang="bn">' + (allKnown ? "অসাধারণ!" : "দারুণ!") + '</p>' +
+          '<p class="sub">' + (allKnown ? "Outstanding!" : "Nice work!") + '</p>' +
+          '<p class="msg">' + (allKnown ? "You know every letter in this deck." : "You reached the end of this stack.") + '</p>' +
+          '<button class="btn solid" id="again">' + (allKnown ? "Review them again" : "Go again") + '</button>' +
+        '</div>';
+    } else {
+      var c = S.queue[S.i];
+      stage =
+        '<div class="scene">' +
+          '<button class="card' + (S.flipped ? ' flipped' : '') + '" id="card" aria-label="Flashcard. Press to flip." aria-pressed="' + S.flipped + '">' +
+            '<span class="face front">' + corners() + '<span class="letter" lang="bn">' + c.l + '</span><span class="hint">Tap to see the sound</span></span>' +
+            '<span class="face back-face">' +
+              '<span class="disc"><span class="small-letter" lang="bn">' + c.l + '</span><span class="roman">' + c.r + '</span></span>' +
+              '<span class="sound">' + c.h + '</span>' +
+              '<span class="hint">Tap to flip back</span></span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="controls">' +
+          '<button class="nav" id="prev" aria-label="Previous card"' + (S.i === 0 ? ' disabled' : '') + '>‹</button>' +
+          '<div class="verdict">' +
+            '<button class="btn" id="learning">Still learning</button>' +
+            '<button class="btn solid" id="gotit">' + (known[c.l] ? 'Known ✓' : 'Got it') + '</button>' +
+          '</div>' +
+          '<button class="nav" id="next" aria-label="Next card">›</button>' +
+        '</div>' +
+        '<p class="count">Card ' + (S.i + 1) + ' of ' + S.queue.length + '</p>';
+    }
+
+    var bottom =
+      '<div class="p-bottom"><div class="tools">' +
+        '<span><button class="link" id="shuffle" aria-pressed="' + S.shuffle + '">Shuffle: ' + (S.shuffle ? 'on' : 'off') + '</button>' +
+        '<span class="dot" aria-hidden="true">•</span>' +
+        '<button class="link" id="hide" aria-pressed="' + S.hideKnown + '">Hide known: ' + (S.hideKnown ? 'on' : 'off') + '</button></span>' +
+        '<button class="link" id="reset">Reset progress</button>' +
+      '</div>' +
+      '<p class="keys">Keyboard: space flips, arrow keys move, Enter marks “Got it”.</p></div>';
+
+    app.innerHTML = '<div class="play">' + top + '<div class="stage">' + stage + '</div>' + bottom + '</div>';
+    bindFlash();
+  }
+
+  function bindFlash() {
+    var $ = function (id) { return document.getElementById(id); };
+    $("back").addEventListener("click", function () { S.screen = "home"; render(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".deck"), function (b) {
+      b.addEventListener("click", function () { S.deck = b.getAttribute("data-deck"); buildQueue(); render(); });
+    });
+    $("shuffle").addEventListener("click", function () { S.shuffle = !S.shuffle; buildQueue(); render(); });
+    $("hide").addEventListener("click", function () { S.hideKnown = !S.hideKnown; buildQueue(); render(); });
+    $("reset").addEventListener("click", function () {
+      DECKS[S.deck].cards.forEach(function (c) { delete known[c.l]; });
+      save(); buildQueue(); render();
+    });
+    if ($("again")) $("again").addEventListener("click", function () {
+      if (knownCount(S.deck) === DECKS[S.deck].cards.length) S.hideKnown = false;
+      buildQueue(); render();
+    });
+    if ($("card")) {
+      $("card").addEventListener("click", flip);
+      $("prev").addEventListener("click", function () { go(-1); });
+      $("next").addEventListener("click", function () { go(1); });
+      $("gotit").addEventListener("click", function () { mark(true); });
+      $("learning").addEventListener("click", function () { mark(false); });
+    }
+  }
+
+  function flip() {
+    S.flipped = !S.flipped;
+    var card = document.getElementById("card");
+    if (card) {
+      card.classList.toggle("flipped", S.flipped);
+      card.setAttribute("aria-pressed", S.flipped);
+    }
+  }
+  function focusCard() { var c = document.getElementById("card"); if (c) c.focus({ preventScroll: true }); }
+  function go(d) {
+    var n = S.i + d;
+    if (n < 0) return;
+    S.i = n; S.flipped = false; render(); focusCard();
+  }
+  function mark(isKnown) {
+    var c = S.queue[S.i];
+    if (!c) return;
+    if (isKnown) known[c.l] = 1; else delete known[c.l];
+    save();
+    S.i += 1; S.flipped = false; render(); focusCard();
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (S.screen !== "flash" || !S.queue.length || S.i >= S.queue.length) return;
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "card" && (e.key === " " || e.key === "Enter")) return;
+    if (e.key === " ") { e.preventDefault(); flip(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); mark(true); }
+  });
+  document.addEventListener("keyup", function (e) {
+    if (e.key === " " && e.target && e.target.id === "card") e.preventDefault();
+  });
+
+  document.getElementById("home-btn").addEventListener("click", function () { S.screen = "home"; render(); });
+
+  function render() { if (S.screen === "home") renderHome(); else renderFlash(); }
+  render();
+})();
+</script>
+</body>
+</html>
